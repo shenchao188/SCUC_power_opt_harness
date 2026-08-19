@@ -1,0 +1,42 @@
+# SCUC Power Optimization
+
+This repository contains a shared preventive DC-SCUC implementation and three
+public network instances. It is the editable target repository for optimisation
+agents; it contains no benchmark policy, hidden cases, or evaluator code.
+
+## Layout
+
+```text
+common/                  shared SCUC model
+cases/<case-id>/data/    network.json and config.json for each public case
+run_case.py              single runner for every case
+```
+
+## Included cases
+
+| Case | Baseline runtime | Role |
+| --- | ---: | --- |
+| `case17_pserc240_scuc` | 42.18 s | smoke/regression instance |
+| `case21_goc793_scuc` | 543.4 s | large, slow development instance |
+| `case23_snem1803_scuc` | 474.2 s | large, slow development instance |
+
+Recorded times are from `mat-py/SOLVE_RUNTIME.md` with its 600 s limit and one
+solver thread.
+
+## Running a case
+
+```bash
+python3 run_case.py --case case17_pserc240_scuc
+python3 run_case.py --case case21_goc793_scuc --time-limit-s 180 --threads 1
+```
+
+The runner writes `runs/<case-id>/harness_result.json`, outside the immutable
+case data.
+
+## Benchmark integration
+
+The surrounding PowerOpt-Harness, not this repository, determines which files
+an Agent is permitted to patch, which public cases it may run, resource limits,
+held-out cases, and final scoring. A Harness adapter should invoke
+`run_case.py` with its locked `--time-limit-s` and `--threads` values, then
+validate the result against a clean immutable copy of the selected case data.
