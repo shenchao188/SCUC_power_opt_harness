@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_repository": "git@github.com:luxiaohan-Bruce/mat-py.git",
+  "source_revision": "6fcbe48afdcb2f65b1be6967f514e4e86eb06ef9",
+  "source_case": "UC/SCUC/case01_ieee39_scuc",
+  "source_license": "not declared in the source repository",
+  "source_files": {
+    "data/network.json": "sha256:e799f50ec13bc041c0d05d273258e32854c9bb7bb39792d781375afc4069286c",
+    "data/config.json": "sha256:71a5b95b9fdc348e60b412ea511f826e72806f1a0e41023ae97fe86c577ced29"
+  },
+  "materialized_files": {
+    "data/network.json": "sha256:9a0882925524a0fcbe04bf14957ae7659993cd1b1975ac4339fd6cdd911fd55d",
+    "data/config.json": "sha256:7ec31fd75c01c8bd15a256101c8995b1d7f2ab7acbf20b49dc4a2f55c9b72856"
+  },
+  "transformations": [
+    "Copied data/network.json and changed only its top-level name field.",
+    "Derived data/config.json with T=2, the first two source load multipliers, and source contingency branch 3.",
+    "Kept load scale, emergency rate factor, UC parameters embedded in the network, seed, threads, and MIP gap semantics."
+  ],
+  "runtime_dependency_on_source_repository": false
+}

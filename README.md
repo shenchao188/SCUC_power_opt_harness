@@ -1,6 +1,6 @@
 # SCUC Power Optimization
 
-This repository contains a shared preventive DC-SCUC implementation and three
+This repository contains a shared preventive DC-SCUC implementation and four
 public network instances. It is the editable target repository for optimisation
 agents; it contains no benchmark policy, hidden cases, or evaluator code.
 
@@ -16,7 +16,8 @@ run_case.py              single runner for every case
 
 | Case | Baseline runtime | Role |
 | --- | ---: | --- |
-| `case17_pserc240_scuc` | 42.18 s | smoke/regression instance |
+| `case00_ieee39_2h_scuc_smoke` | pending local measurement | restricted-license interface smoke |
+| `case17_pserc240_scuc` | 42.18 s | medium regression instance |
 | `case21_goc793_scuc` | 543.4 s | large, slow development instance |
 | `case23_snem1803_scuc` | 474.2 s | large, slow development instance |
 
@@ -26,6 +27,7 @@ solver thread.
 ## Running a case
 
 ```bash
+python3 run_case.py --case case00_ieee39_2h_scuc_smoke
 python3 run_case.py --case case17_pserc240_scuc
 python3 run_case.py --case case21_goc793_scuc --time-limit-s 180 --threads 1
 ```

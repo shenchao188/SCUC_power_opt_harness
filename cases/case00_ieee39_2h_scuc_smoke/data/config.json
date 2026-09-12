@@ -1,0 +1,54 @@
+{
+  "case": "case00_ieee39_2h_scuc_smoke",
+  "problem": "scuc",
+  "source": "pglib_opf_case39_epri",
+  "T": 2,
+  "load_mult": [
+    0.6,
+    0.56
+  ],
+  "load_scale": 0.7,
+  "contingencies": [
+    3
+  ],
+  "emergency_rate_factor": 1.0,
+  "mip_gap": 0.0001,
+  "time_limit": 30,
+  "seed": 1,
+  "threads": 1,
+  "size_bucket": "XS",
+  "solve_tier": "smoke",
+  "n_bus": 39,
+  "notes": [
+    "Source network: pglib_opf_case39_epri (39 buses).",
+    "Restricted-license smoke derivative of mat-py UC/SCUC/case01_ieee39_scuc.",
+    "Preventive DC-SCUC T=2, one selected N-1 branch contingency, load scale 0.7.",
+    "The reduced horizon and contingency set preserve UC, ramping, and security-network execution paths."
+  ],
+  "base_problem": "uc",
+  "variant": {
+    "power_flow": "dc",
+    "security": "sampled_n-1",
+    "contingency_scope": "single_smoke_outage",
+    "uncertainty": "deterministic",
+    "horizon": "two_period",
+    "recourse": "preventive"
+  },
+  "source_network": "pglib_opf_case39_epri",
+  "features": {
+    "n_bus": 39,
+    "n_branch": 46,
+    "n_gen": 10,
+    "n_storage": 0,
+    "n_candidate_branch": 0,
+    "T": 2,
+    "n_contingency": 1,
+    "n_scenario": 1,
+    "n_switchable": 0,
+    "max_open": null,
+    "k": null,
+    "n_bin": 60,
+    "math_class": "milp",
+    "solver_family": "security_mip"
+  }
+}
