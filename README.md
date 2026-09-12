@@ -16,13 +16,16 @@ run_case.py              single runner for every case
 
 | Case | Baseline runtime | Role |
 | --- | ---: | --- |
-| `case00_ieee39_2h_scuc_smoke` | pending local measurement | restricted-license interface smoke |
+| `case00_ieee39_2h_scuc_smoke` | 0.03 s | restricted-license interface smoke |
 | `case17_pserc240_scuc` | 42.18 s | medium regression instance |
 | `case21_goc793_scuc` | 543.4 s | large, slow development instance |
 | `case23_snem1803_scuc` | 474.2 s | large, slow development instance |
 
 Recorded times are from `mat-py/SOLVE_RUNTIME.md` with its 600 s limit and one
-solver thread.
+solver thread, except the reduced 39-bus smoke measurement recorded locally
+with Gurobi 13.0.2. Its source hashes and reduction steps are recorded in the
+case-level `PROVENANCE.json`; the materialised case has no runtime dependency
+on `mat-py`.
 
 ## Running a case
 
