@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "contract_version": "1.0",
+  "source_repository": {
+    "url": "https://github.com/shenchao188/SCUC_power_opt_harness.git",
+    "revision": "9f4177c0a25471265b2fe7707e39bf98d438ac31"
+  },
+  "extraction": {
+    "tool": "pre-contract repository audited in place",
+    "tool_version": 1,
+    "transformations": [
+      "retain existing case paths and solver entrypoint",
+      "declare case roles without moving data"
+    ]
+  },
+  "source_files": [
+    {
+      "path": "cases/case00_ieee39_2h_scuc_smoke/data/config.json",
+      "sha256": "7ec31fd75c01c8bd15a256101c8995b1d7f2ab7acbf20b49dc4a2f55c9b72856"
+    },
+    {
+      "path": "cases/case00_ieee39_2h_scuc_smoke/data/network.json",
+      "sha256": "9a0882925524a0fcbe04bf14957ae7659993cd1b1975ac4339fd6cdd911fd55d"
+    },
+    {
+      "path": "cases/case17_pserc240_scuc/data/config.json",
+      "sha256": "fc404532c30ff016bfa8adfda76a836350ac85fe72aefc0b41b863f2675c6d60"
+    },
+    {
+      "path": "cases/case17_pserc240_scuc/data/network.json",
+      "sha256": "9f6452cbe8ca664e045750f6346d9b099e04837885ebfcef0dc73a6a746d1d0b"
+    },
+    {
+      "path": "cases/case21_goc793_scuc/data/config.json",
+      "sha256": "a55bf22bb563e0a5d92eeb6d887518419451a606dd4322d274fff2df566d62bf"
+    },
+    {
+      "path": "cases/case21_goc793_scuc/data/network.json",
+      "sha256": "8bd8b6cc42b738de35081c382834a0e99154114eed520c72c50baf71a96b5c03"
+    },
+    {
+      "path": "cases/case23_snem1803_scuc/data/config.json",
+      "sha256": "3b733767d501fcc7681914c7c7fc0a5d01b61f57e5fb144af11acdf00b9a12f9"
+    },
+    {
+      "path": "cases/case23_snem1803_scuc/data/network.json",
+      "sha256": "421b39f708f6a333315f8392d5f9eb0b690563203d64da266a8d8934033012bc"
+    },
+    {
+      "path": "common/scuc_model_py.py",
+      "sha256": "e9e73c4ffb0efa1af77a8ecf048a34f6e6d928ac4ad18e2864f439584ac52dd3"
+    },
+    {
+      "path": "run_case.py",
+      "sha256": "429e116661b5b363490d8c2cf561e57ef8643d4dd33c1d3a44937df89d548e16"
+    }
+  ],
+  "licenses": [
+    {
+      "scope": "repository Python code",
+      "status": "internal_only_pending_license",
+      "spdx": null
+    },
+    {
+      "scope": "materialized network data",
+      "status": "internal_only_pending_case_level_audit",
+      "spdx": null
+    },
+    {
+      "scope": "Gurobi runtime",
+      "status": "user_supplied_proprietary_dependency",
+      "spdx": null
+    }
+  ],
+  "runtime_dependency_on_source_repository": false
+}

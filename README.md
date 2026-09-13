@@ -4,12 +4,19 @@ This repository contains a shared preventive DC-SCUC implementation and four
 public network instances. It is the editable target repository for optimisation
 agents; it contains no benchmark policy, hidden cases, or evaluator code.
 
+It implements PowerOpt task-repository contract `1.0`. Public case roles,
+stable entrypoint information, editable paths, and protected paths are declared
+in `TASK_REPOSITORY.json`; source hashes and current license-audit status are in
+`PROVENANCE.json`.
+
 ## Layout
 
 ```text
 common/                  shared SCUC model
 cases/<case-id>/data/    network.json and config.json for each public case
 run_case.py              single runner for every case
+TASK_REPOSITORY.json     versioned public repository contract
+PROVENANCE.json          source hashes and redistribution status
 ```
 
 ## Included cases

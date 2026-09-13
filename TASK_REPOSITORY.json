@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "contract_version": "1.0",
+  "repository_id": "scuc_power_opt_harness",
+  "problem_family": "scuc",
+  "model_version": "preventive-dc-scuc-v1",
+  "entrypoint": {
+    "command": [
+      "python3",
+      "run_case.py",
+      "--case",
+      "{case_id}"
+    ],
+    "result_path": "runs/{case_id}/harness_result.json"
+  },
+  "implementation_roots": [
+    "common"
+  ],
+  "public_cases": [
+    {
+      "case_id": "case00_ieee39_2h_scuc_smoke",
+      "role": "smoke",
+      "data": {
+        "network": "cases/case00_ieee39_2h_scuc_smoke/data/network.json",
+        "config": "cases/case00_ieee39_2h_scuc_smoke/data/config.json"
+      }
+    },
+    {
+      "case_id": "case17_pserc240_scuc",
+      "role": "development",
+      "data": {
+        "network": "cases/case17_pserc240_scuc/data/network.json",
+        "config": "cases/case17_pserc240_scuc/data/config.json"
+      }
+    },
+    {
+      "case_id": "case21_goc793_scuc",
+      "role": "development",
+      "data": {
+        "network": "cases/case21_goc793_scuc/data/network.json",
+        "config": "cases/case21_goc793_scuc/data/config.json"
+      }
+    },
+    {
+      "case_id": "case23_snem1803_scuc",
+      "role": "development",
+      "data": {
+        "network": "cases/case23_snem1803_scuc/data/network.json",
+        "config": "cases/case23_snem1803_scuc/data/config.json"
+      }
+    }
+  ],
+  "editable_paths": [
+    "common/*.py",
+    "run_case.py"
+  ],
+  "protected_paths": [
+    "cases/*/data/*.json",
+    "TASK_REPOSITORY.json",
+    "PROVENANCE.json"
+  ]
+}
