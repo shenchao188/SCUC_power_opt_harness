@@ -10,7 +10,8 @@
     "tool_version": 1,
     "transformations": [
       "retain existing case paths and solver entrypoint",
-      "declare case roles without moving data"
+      "declare case roles without moving data",
+      "require explicit network and config paths so the Harness can supply immutable inputs"
     ]
   },
   "source_files": [
@@ -52,7 +53,7 @@
     },
     {
       "path": "run_case.py",
-      "sha256": "429e116661b5b363490d8c2cf561e57ef8643d4dd33c1d3a44937df89d548e16"
+      "sha256": "3c800304ed5445c4ac2933153ed2358e7bbad794ce35bd6cfaa92812f768374c"
     }
   ],
   "licenses": [

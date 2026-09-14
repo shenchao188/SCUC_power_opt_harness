@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -41,6 +43,37 @@ class SmallScucSmokeTest(unittest.TestCase):
             demand = base_demand * float(config["load_scale"]) * float(multiplier)
             generation = sum(float(row[t]) for row in solution["Pg_MW"])
             self.assertAlmostEqual(generation, demand, places=5)
+
+    def test_runner_requires_and_uses_explicit_input_paths(self):
+        # The public runner intentionally restricts outputs to repository/runs.
+        output = ROOT / "runs" / "explicit-input-test" / "harness_result.json"
+        try:
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    "run_case.py",
+                    "--case",
+                    CASE.name,
+                    "--network",
+                    str(CASE / "data" / "network.json"),
+                    "--config",
+                    str(CASE / "data" / "config.json"),
+                    "--output",
+                    str(output),
+                ],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["case"], CASE.name)
+            self.assertEqual(result["scuc"]["T"], 2)
+        finally:
+            if output.exists():
+                output.unlink()
+            if output.parent.exists():
+                output.parent.rmdir()
 
 
 if __name__ == "__main__":

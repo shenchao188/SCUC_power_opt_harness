@@ -9,7 +9,11 @@
       "python3",
       "run_case.py",
       "--case",
-      "{case_id}"
+      "{case_id}",
+      "--network",
+      "{network}",
+      "--config",
+      "{config}"
     ],
     "result_path": "runs/{case_id}/harness_result.json"
   },

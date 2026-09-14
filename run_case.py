@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Run the shared SCUC solver on one public case."""
+"""Run SCUC from explicit input files.
+
+The Harness deliberately passes materialized immutable inputs here.  This
+entrypoint never discovers data below ``cases/`` during a Harness run.
+"""
 
 from __future__ import annotations
 
@@ -13,23 +17,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "common"))
 
-from scuc_model_py import load_case, solve_scuc  # noqa: E402
+from scuc_model_py import solve_scuc  # noqa: E402
+
+
+def _load_json(path: Path, label: str) -> dict:
+    resolved = path.resolve(strict=True)
+    if not resolved.is_file():
+        raise ValueError(f"--{label} must name a JSON file: {resolved}")
+    value = json.loads(resolved.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"--{label} must contain a JSON object")
+    return value
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--case", required=True, help="A case directory name under cases/")
+    parser.add_argument("--case", required=True, help="Case identifier used only for result metadata")
+    parser.add_argument("--network", type=Path, required=True, help="Explicit network.json input")
+    parser.add_argument("--config", type=Path, required=True, help="Explicit config.json input")
     parser.add_argument("--time-limit-s", type=float, help="Override the case's solver time limit")
     parser.add_argument("--threads", type=int, help="Override the case's solver thread count")
     parser.add_argument("--mip-gap", type=float, help="Override the case's target relative MIP gap")
     parser.add_argument("--output", type=Path, help="Result path; defaults to runs/<case>/harness_result.json")
     args = parser.parse_args()
-    case_dir = (ROOT / "cases" / args.case).resolve()
-    cases_root = (ROOT / "cases").resolve()
-    if case_dir.parent != cases_root or not (case_dir / "data").is_dir():
-        parser.error("--case must name a materialised case under cases/")
-
-    network, original_config = load_case(case_dir)
+    network = _load_json(args.network, "network")
+    original_config = _load_json(args.config, "config")
     config = copy.deepcopy(original_config)
     if args.time_limit_s is not None:
         config["time_limit"] = args.time_limit_s

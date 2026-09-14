@@ -37,9 +37,15 @@ on `mat-py`.
 ## Running a case
 
 ```bash
-python3 run_case.py --case case00_ieee39_2h_scuc_smoke
-python3 run_case.py --case case17_pserc240_scuc
-python3 run_case.py --case case21_goc793_scuc --time-limit-s 180 --threads 1
+python3 run_case.py --case case00_ieee39_2h_scuc_smoke \
+  --network cases/case00_ieee39_2h_scuc_smoke/data/network.json \
+  --config cases/case00_ieee39_2h_scuc_smoke/data/config.json
+python3 run_case.py --case case17_pserc240_scuc \
+  --network cases/case17_pserc240_scuc/data/network.json \
+  --config cases/case17_pserc240_scuc/data/config.json
+python3 run_case.py --case case21_goc793_scuc \
+  --network cases/case21_goc793_scuc/data/network.json \
+  --config cases/case21_goc793_scuc/data/config.json --time-limit-s 180 --threads 1
 ```
 
 The runner writes `runs/<case-id>/harness_result.json`, outside the immutable
