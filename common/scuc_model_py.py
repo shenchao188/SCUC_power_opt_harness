@@ -32,6 +32,23 @@ def _bus_maps(network: dict) -> tuple[list[int], dict[int, int], int]:
     return bus_ids, bus_pos, ref
 
 
+def network_incidence(network: dict) -> tuple[dict, dict, dict]:
+    """Index each bus once, preserving the original sum order and offline terms."""
+    ids = [int(bus["bus_i"]) for bus in network["buses"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate bus identifiers")
+    generators, outgoing, incoming = ({identifier: [] for identifier in ids} for _ in range(3))
+    try:
+        for index, generator in enumerate(network["gens"]):
+            generators[int(generator["bus"])].append(index)
+        for index, branch in enumerate(network["branches"]):
+            outgoing[int(branch["fbus"])].append(index)
+            incoming[int(branch["tbus"])].append(index)
+    except KeyError as exc:
+        raise ValueError("Unknown generator or branch bus") from exc
+    return generators, outgoing, incoming
+
+
 def solve_scuc(
     network: dict,
     config: dict,
@@ -39,6 +56,7 @@ def solve_scuc(
     quiet: bool = True,
 ) -> dict[str, Any]:
     """Solve preventive DC-SCUC. Powers in p.u. internally; costs in $ over horizon."""
+    build_started = time.monotonic()
     base = float(network["baseMVA"])
     buses = network["buses"]
     gens = network["gens"]
@@ -69,6 +87,12 @@ def solve_scuc(
     m.Params.TimeLimit = float(config.get("time_limit", 300))
     m.Params.Seed = int(config.get("seed", 1))
     m.Params.Threads = int(config.get("threads", 1))
+    # Solver accuracy is stricter; independent physics tolerances are unchanged.
+    m.Params.FeasibilityTol = 1e-8
+    m.Params.IntFeasTol = 1e-8
+    effective_parameters = {name: getattr(m.Params, name) for name in
+                            ("MIPGap", "TimeLimit", "Seed", "Threads", "FeasibilityTol", "IntFeasTol")}
+    generators_at, branches_out, branches_in = network_incidence(network)
 
     # --- UC / dispatch vars (t = 0..T-1) ---
     u = m.addVars(nG, T, vtype=GRB.BINARY, name="u")
@@ -241,16 +265,18 @@ def solve_scuc(
             # power balance
             for bi, bid in enumerate(bus_ids):
                 inj = gp.quicksum(
-                    Pg[g, t] for g, gen in enumerate(gens) if int(gen["bus"]) == bid
+                    Pg[g, t] for g in generators_at[bid]
                 )
                 outf = gp.quicksum(
-                    f[ell, t, ci] for ell in range(nL) if int(branches[ell]["fbus"]) == bid
+                    f[ell, t, ci] for ell in branches_out[bid]
                 )
                 inf = gp.quicksum(
-                    f[ell, t, ci] for ell in range(nL) if int(branches[ell]["tbus"]) == bid
+                    f[ell, t, ci] for ell in branches_in[bid]
                 )
                 m.addConstr(inj - Pd_t[bid] == outf - inf, name=f"bal_{t}_{ci}_{bid}")
 
+    m.update()
+    model_build_s = time.monotonic() - build_started
     t0 = time.time()
     m.optimize()
     runtime = time.time() - t0
@@ -269,6 +295,8 @@ def solve_scuc(
             "status": status,
             "obj": None,
             "runtime": runtime,
+            "model_build_s": model_build_s,
+            "solver_parameters": effective_parameters,
             "T": T,
             "n_contingencies": nC - 1,
             "u": [],
@@ -288,6 +316,8 @@ def solve_scuc(
         "obj_bound": float(m.ObjBound) if m.IsMIP else float(m.ObjVal),
         "mip_gap": float(m.MIPGap) if m.IsMIP else 0.0,
         "runtime": runtime,
+        "model_build_s": model_build_s,
+        "solver_parameters": effective_parameters,
         "T": T,
         "n_contingencies": nC - 1,
         "contingencies": cont_ids[1:],

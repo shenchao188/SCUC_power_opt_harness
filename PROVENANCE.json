@@ -11,7 +11,8 @@
     "transformations": [
       "retain existing case paths and solver entrypoint",
       "declare case roles without moving data",
-      "require explicit network and config paths so the Harness can supply immutable inputs"
+      "require explicit network and config paths so the Harness can supply immutable inputs",
+      "2026-09-16: pre-index bus incidence preserving term order; tighten solver feasibility tolerances; expose build timing and effective parameters"
     ]
   },
   "source_files": [
@@ -49,17 +50,19 @@
     },
     {
       "path": "common/scuc_model_py.py",
-      "sha256": "e9e73c4ffb0efa1af77a8ecf048a34f6e6d928ac4ad18e2864f439584ac52dd3"
+      "sha256": "3c52b446b288c6789cbb23957bbdce8e5e4f24c86b48fe3af75c0f1b91908bb2",
+      "previous_sha256": "e9e73c4ffb0efa1af77a8ecf048a34f6e6d928ac4ad18e2864f439584ac52dd3"
     },
     {
       "path": "run_case.py",
-      "sha256": "3c800304ed5445c4ac2933153ed2358e7bbad794ce35bd6cfaa92812f768374c"
+      "sha256": "ae8e88c6779141c7ddc02f77d18340714ad9982d2e05304db78892469192e6a5",
+      "previous_sha256": "3c800304ed5445c4ac2933153ed2358e7bbad794ce35bd6cfaa92812f768374c"
     }
   ],
   "licenses": [
     {
       "scope": "repository Python code",
-      "status": "internal_only_pending_license",
+      "status": "team_owned_confirmed_internal_use_publication_license_not_selected",
       "spdx": null
     },
     {

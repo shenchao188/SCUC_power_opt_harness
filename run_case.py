@@ -53,7 +53,7 @@ def main() -> int:
     result = {
         "case": args.case,
         "scuc": solution,
-        "solver_parameters": {
+        "solver_parameters": {**solution.get("solver_parameters", {}),
             "time_limit_s": config.get("time_limit"),
             "threads": config.get("threads"),
             "mip_gap": config.get("mip_gap"),
